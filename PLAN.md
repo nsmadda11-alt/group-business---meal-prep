@@ -1,6 +1,6 @@
 # Plan — Five-Meal Weekly Prep Box
 
-**Status:** Step 2 is in progress with a partner. This update records planning checks only; it does not edit implementation files.
+**Status:** Step 2 is in progress with a partner. Step 3 decisions are approved; features still need to be coded and tested. This update does not edit implementation files.
 **Research:** [Research](Research)
 **Customer requirement:** [Align on the customer requirement](align%20on%20the%20customer%20requirement%201)
 
@@ -80,32 +80,22 @@ Noah Madda explained the task on 2026-12-05. This is a real teammate response re
 - [Issue #2 — “Is it worth it?”](https://github.com/nsmadda11-alt/group-business---meal-prep/issues/2) asks about profitability. Its existing comment proposes estimating meal costs and willingness to pay; it is by @DecearingApple, so it is a team research prompt, not independent peer feedback. Investigate costs separately; treat all menu prices and the unlocked discount here as demo data until verified. Before closing it, ask the reviewer to retry; if waiting, record the request and contact Professor Williams.
 - In the future code PR, link relevant issue numbers, summarize the investigation/fix, and ask the reviewer to retry before closing the issue. No code PR or reviewer retry has happened yet.
 
-## Step 3 — AI decisions, checks, privacy, and measurement
+## Team Review Decisions – Step 3
 
-Review these decisions one at a time. The plan records the AI suggestion and the revision to use; the team must read and confirm them before writing or requesting code.
+Sebastian and his teammate reviewed the two proposed AI-assisted decisions and agreed to approve both.
 
-1. **Quote storage:** AI suggestion: persist the entire quote form so it can be restored. **Revision:** whitelist only meal IDs, fulfillment mode, first name/nickname, pickup window, demo reference ID, and timestamp in `weeklyMealBoxQuote`; derive macros/totals from the JSON dataset and keep dietary filters in memory only. Clear with the specified `localStorage.removeItem` call.
-2. **Keyboard behavior:** AI suggestion: use custom controls and manage their focus manually. **Revision:** prefer native buttons, checkboxes, and a native modal dialog for ingredient details; test that keyboard focus stays in the modal while open and returns to its trigger after close. Do not add a custom focus trap unless the native dialog is replaced.
+1. **Quote storage:** Approved. The website will use `weeklyMealBoxQuote` in localStorage to save the demo quote. Customers will be able to retrieve it after refreshing the page and clear it using the Clear Saved Quote feature.
+2. **Modal focus behavior:** Approved. Keyboard focus will move into the modal when it opens, remain inside while it is open, and return to the original button when it closes.
 
-### Keyboard check
+Both decisions were reviewed and accepted by the team before implementation.
 
-Verify every filter chip, ingredient drawer/modal toggle, **+ Add Meal**, and **Save Box** control is reachable using Tab and Shift+Tab and operable with Enter and Space. Check a clear `:focus-visible` outline. When ingredient details open as a modal, verify focus enters and stays inside it, then returns to the opening control on close.
+**Pricing:** Demo placeholders will remain clearly labeled as sample values until actual business pricing is verified.
 
-### Phone check
-
-At a 375px viewport, use Chrome DevTools and an actual smartphone. Verify menu cards stack in one column, the sticky “3 of 5 meals” bar does not cover buttons, every filter/add button is at least 44×44 CSS px, and the page has no horizontal scrolling.
-
-### Protecting private data
-
-This GitHub Pages prototype is client-side only. Collect no passwords, payment-card numbers, street addresses, or medical records. For the quote, collect only a first name/nickname and pickup window as personal fields. Use `textContent` for user-provided text—never `innerHTML`. Provide **Clear Saved Quote** and ensure it calls `localStorage.removeItem('weeklyMealBoxQuote')`; test that the quote is removed on a shared device after using it.
-
-### Measurement plan — plan only
-
-Measure the **time in seconds to build and save a five-meal quote**. Plan a five-person moderated check using a stopwatch and a blank tally sheet; report median completion time and whether each task completed. Do not record participant names, dietary answers, or other personal data. This measures prototype usability, not demand.
+The full AI decision revisions and planned checks are in [Plan Checks, Privacy, and Measurement requirement 3](Plan%20Checks%2C%20Privacy%2C%20and%20Measurement%20requirement%203). The plan approval is complete; the features still need to be coded and tested.
 
 ## Before implementation
 
 1. Use the user-approved sample price, sample discount, and sample day/time labels as demo fixtures; do not represent them as real business values.
 2. The two implementers are confirmed: Sebastian owns design/research/testing; Thomas owns coding and website implementation.
-3. Team reads and confirms the two AI decision revisions above before requesting further code.
+3. Step 3 plan approval is complete; the quote storage and modal focus features still need implementation and testing.
 4. Update contribution records with actual work and review evidence.
