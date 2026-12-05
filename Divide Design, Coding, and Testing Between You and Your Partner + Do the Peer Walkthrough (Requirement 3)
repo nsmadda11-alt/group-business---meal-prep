@@ -1,1 +1,24 @@
+Step 4: Divide Design, Coding, and Testing Between You and Your Partner + Do the Peer Walkthrough (Requirement 3)
+With 2 active members, split the work 50/50 and make each person the reviewer for the other person's work:
+Area
+Task Scope
+Owner
+Reviewer
+Design
+Wireframes/layout for Path A (Plan-First), Path B (Filter-First menu + sticky bar + ingredient drawer), and mobile layout
+Member A (You)
+Member B (Partner)
+Coding — Path A & Data
+Meal JSON dataset, Path A curated selector, and localStorage save/reload quote logic
+Member A (You)
+Member B (Partner)
+Coding — Path B & UI
+Multi-select allergen/macro filter bar, 1-click ingredient drawer, and sticky 5-meal counter
+Member B (Partner)
+Member A (You)
+Testing
+Keyboard navigation check, 375px phone viewport check, reload persistence test, and user-story verification
+Member B (Partner)
+Member A (You)
+
 
