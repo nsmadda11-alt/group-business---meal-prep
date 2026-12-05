@@ -1,0 +1,33 @@
+# Plan Checks, Privacy, and Measurement — Requirement 3
+
+**Status:** Planning only. The team approved the decisions; quote storage, modal behavior, and the listed checks still need implementation and testing.
+**Main plan:** [PLAN.md](PLAN.md)
+
+## AI decisions, reviewed one at a time
+
+1. **Quote storage**
+   - AI suggestion: persist the full quote form to make it easy to restore.
+   - Team revision: whitelist only selected meal IDs, fulfillment mode, first name/nickname, pickup window, demo reference ID, and saved timestamp under `weeklyMealBoxQuote`. Derive macros and totals from the JSON menu when restoring; keep dietary filters in memory only. The Clear Saved Quote feature removes the key.
+   - **Team review:** Approved by Sebastian and his teammate before implementation. The saved demo quote must return after refresh and be removable with Clear Saved Quote.
+2. **Modal focus behavior**
+   - AI suggestion: use custom controls and manually manage their focus.
+   - Team revision: prefer native buttons, checkboxes, and a native modal dialog for ingredient details; verify focus enters and stays inside while open, then returns to the original button on close.
+   - **Team review:** Approved by Sebastian and his teammate before implementation.
+
+## Keyboard check
+
+Verify every filter chip, ingredient drawer/modal toggle, **+ Add Meal**, and **Save Box** control is reachable with Tab and Shift+Tab and triggered with Enter and Space. Confirm a clear `:focus-visible` outline. When an ingredient modal opens, verify focus moves into it, stays inside while it is open, and returns to the button that opened it when it closes.
+
+## Phone check
+
+At a 375px viewport, test with Chrome DevTools and an actual smartphone. Verify menu cards stack in one column, the sticky “3 of 5 meals” bar does not cover buttons, all filter/add buttons meet the 44×44 CSS px minimum, and the page has no horizontal scrolling.
+
+## Protecting private data
+
+GitHub Pages is static and client-side. Collect no passwords, payment-card numbers, street addresses, or medical records. The quote may collect only a first name/nickname and pickup window as personal fields. Render user-provided text with `textContent`, never `innerHTML`. Provide **Clear Saved Quote** and call `localStorage.removeItem('weeklyMealBoxQuote')` so saved quote data can be removed from a shared device.
+
+## Measurement plan — plan only
+
+Measure time in seconds to build and save a five-meal quote. Plan a five-person moderated check using a stopwatch and blank tally sheet; report median completion time and whether each task completed. Do not record participant names, dietary answers, or other personal information. This measures prototype usability, not customer demand.
+
+**Pricing:** Keep the demo price, five-meal discount, and cutoff clearly marked as sample placeholders until actual business pricing and cutoff details are verified.

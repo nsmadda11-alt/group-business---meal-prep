@@ -1,1 +1,30 @@
+# Align on the customer requirement
 
+## Primary customer and task
+
+- **Customer:** Alex, the research's Routine Macro-Tracker persona hypothesis (student-athlete/gym-goer). This is an assumption, not a verified customer interview.
+- **Goal:** Before the weekly cutoff, build and save a five-meal weekly prep box that supports Alex's hypothesized protein goal.
+- **Finished screen:** A demo confirmation listing the five meals, combined calories/protein/carbs/fat, sample subtotal and unlocked five-meal discount, pickup/delivery choice, and a generated demo reference ID. It states that no payment or real order has occurred.
+
+## Two ways to complete the same task
+
+### Path A — Curated plan-first
+
+Choose a five-meal box and High-Protein lane first, select five qualifying dishes, choose pickup or delivery, then save before the displayed cutoff.
+
+### Path B — Filter-first a-la-carte
+
+Browse the full weekly menu, apply dietary/macro filters, inspect ingredients, choose five dishes, choose pickup or delivery, then save before the displayed cutoff.
+
+Both paths lead to the same saved-box confirmation.
+
+## Tools and guardrails
+
+- Both paths use static HTML5, CSS3, vanilla JavaScript, and a client-side JSON menu/settings dataset.
+- JavaScript calculates combined macros and sample totals, unlocks the five-meal discount, validates the cutoff, generates the demo reference, and saves the box in `localStorage` key `mealPrepBox.v1`. Reload with `localStorage.getItem("mealPrepBox.v1")`; include a clear-storage control.
+- Use only clearly labeled demo prices, discount, and cutoff until the business verifies real values.
+- Exclude real payment processing, a backend/database, user accounts/passwords, address/contact collection, real order submission, and fulfillment logistics. Store no personal or health information.
+
+## Peer task echo
+
+Noah Madda explained on 2026-12-05: “The task is to deliver weekly meals to customers for either pickup or delivery.” This clarified that the task should include a fulfillment choice; the confirmation is still a local demo save, not an actual delivery promise.
