@@ -1,6 +1,6 @@
 # Plan — Five-Meal Weekly Prep Box
 
-**Status:** Scope draft for team review; no site implementation has started.
+**Status:** Step 2 is in progress with a partner. This update records planning checks only; it does not edit implementation files.
 **Research:** [Research](Research)
 **Customer requirement:** [Align on the customer requirement](align%20on%20the%20customer%20requirement%201)
 
@@ -16,8 +16,9 @@
 - Combined calories, protein, carbohydrates, and fat, calculated from the sample menu data.
 - Sample-price subtotal, the five-meal discount unlocked, and sample total.
 - Pickup or delivery selection.
+- First name or nickname and the selected pickup window for the quote.
 - A generated `DEMO-...` confirmation reference ID.
-- A clear notice that this is a browser-only prototype: no payment was taken and no real order, pickup, or delivery was created.
+- A clear notice that this is a browser-only quote: no payment was taken and no real order, pickup, or delivery was created.
 
 Real meal prices, discount amount, and weekly cutoff time are not established in the research. The JSON settings will use clearly labeled **Sample price**, **Sample discount**, and **Sample day/time** values. Treat them as demo fixtures, not real pricing, offers, or deadlines.
 
@@ -35,9 +36,10 @@ Both paths complete the same five-meal task and lead to the same confirmation sc
 - One responsive GitHub Pages site, one sample weekly menu dataset, and two short flows that share the same summary component.
 - Use a small fixed dataset (for example, six sample meals) with meal ID, name, ingredients/tags, calories, protein, carbohydrates, fat, and a clearly marked sample price. Configure clearly labeled sample five-meal discount and sample cutoff day/time values in the same JSON file; do not present any of them as the business's real offer.
 - Validate exactly five distinct meals before saving. Apply the discount only at five; compute combined macros and total from the selected JSON records.
-- `localStorage` key: `mealPrepBox.v1`. JavaScript stores only selected meal IDs, fulfillment mode, demo reference ID, and the saved timestamp. On reload, read `localStorage.getItem("mealPrepBox.v1")`, validate the IDs against the menu, and rebuild the confirmation. Provide a **Clear saved box** control.
-- Do not store names, addresses, contact details, account data, payment data, or health answers. Dietary filters remain in memory and are not persisted. Browser storage is local to this browser and is not secure or shared across devices.
-- Explicitly exclude real payment processing, a backend/database, user accounts/passwords, actual order submission, fulfillment logistics, and analytics. No real-world order or quote is created.
+- `localStorage` key: `weeklyMealBoxQuote`. Store only selected meal IDs, fulfillment mode, first name/nickname, pickup window, demo reference ID, and saved timestamp. Derive macros and totals from the JSON menu when restoring; do not persist calculated or sensitive data. On reload, read and validate `localStorage.getItem("weeklyMealBoxQuote")`.
+- The quote form's only personal fields are first name/nickname and pickup window. Do not collect passwords, payment-card numbers, street addresses, or medical records. Dietary filters remain in memory and are not persisted. Render user-provided text with `textContent`, never `innerHTML`.
+- Provide a **Clear Saved Quote** button that calls `localStorage.removeItem('weeklyMealBoxQuote')` and clears the displayed quote. Explain that browser storage is local to this browser and may remain on shared devices until cleared.
+- Explicitly exclude real payment processing, a backend/database, user accounts/passwords, actual order submission, fulfillment logistics, and analytics. No real-world order or quote request is transmitted.
 
 ## User stories and acceptance results
 
@@ -49,10 +51,10 @@ Both paths complete the same five-meal task and lead to the same confirmation sc
    - Expected: Filters affect the visible sample menu; the live box counter and combined macros update; saving before the demo cutoff shows the same confirmation format.
 3. **Review the saved confirmation**
    - Steps: Save five meals and inspect the confirmation screen.
-   - Expected: It lists five meals, combined macros, demo subtotal/discount/total, fulfillment mode, and a `DEMO-...` reference ID; it clearly says no payment or real order occurred.
+   - Expected: It lists five meals, combined macros, demo subtotal/discount/total, fulfillment mode, first name/nickname, pickup window, and a `DEMO-...` reference ID; it clearly says no payment or real order occurred.
 4. **Reload and clear**
    - Steps: Reload the same browser, revisit the saved box, then use Clear saved box.
-   - Expected: The confirmation restores from `localStorage`; clearing removes the stored demo box and returns to the menu.
+   - Expected: The quote restores from `weeklyMealBoxQuote`; Clear Saved Quote removes that key and returns to the menu.
 
 ## Team contributions and independent review
 
@@ -78,15 +80,32 @@ Noah Madda explained the task on 2026-12-05. This is a real teammate response re
 - [Issue #2 — “Is it worth it?”](https://github.com/nsmadda11-alt/group-business---meal-prep/issues/2) asks about profitability. Its existing comment proposes estimating meal costs and willingness to pay; it is by @DecearingApple, so it is a team research prompt, not independent peer feedback. Investigate costs separately; treat all menu prices and the unlocked discount here as demo data until verified. Before closing it, ask the reviewer to retry; if waiting, record the request and contact Professor Williams.
 - In the future code PR, link relevant issue numbers, summarize the investigation/fix, and ask the reviewer to retry before closing the issue. No code PR or reviewer retry has happened yet.
 
-## Planned checks and one measurement
+## Step 3 — AI decisions, checks, privacy, and measurement
 
-- **Keyboard:** complete both flows with Tab, Shift+Tab, Enter, and Space; verify visible focus, named controls, usable disclosures, and no keyboard trap.
-- **Phone:** inspect at 375–390 CSS px; verify filters, five-meal counter, fulfillment controls, and confirmation work without horizontal scrolling.
-- **Privacy/correctness:** inspect `localStorage` after saving and clearing; verify only the specified demo fields are stored, totals/discount match the JSON data, no personal data is requested, and no network request submits an order.
-- **Measure:** task completion time in seconds for building and saving the five-meal box. Plan to observe five classmates with a stopwatch and blank tally sheet; report median time and completion failures without recording names or dietary information. This measures prototype usability, not demand.
+Review these decisions one at a time. The plan records the AI suggestion and the revision to use; the team must read and confirm them before writing or requesting code.
+
+1. **Quote storage:** AI suggestion: persist the entire quote form so it can be restored. **Revision:** whitelist only meal IDs, fulfillment mode, first name/nickname, pickup window, demo reference ID, and timestamp in `weeklyMealBoxQuote`; derive macros/totals from the JSON dataset and keep dietary filters in memory only. Clear with the specified `localStorage.removeItem` call.
+2. **Keyboard behavior:** AI suggestion: use custom controls and manage their focus manually. **Revision:** prefer native buttons, checkboxes, and a native modal dialog for ingredient details; test that keyboard focus stays in the modal while open and returns to its trigger after close. Do not add a custom focus trap unless the native dialog is replaced.
+
+### Keyboard check
+
+Verify every filter chip, ingredient drawer/modal toggle, **+ Add Meal**, and **Save Box** control is reachable using Tab and Shift+Tab and operable with Enter and Space. Check a clear `:focus-visible` outline. When ingredient details open as a modal, verify focus enters and stays inside it, then returns to the opening control on close.
+
+### Phone check
+
+At a 375px viewport, use Chrome DevTools and an actual smartphone. Verify menu cards stack in one column, the sticky “3 of 5 meals” bar does not cover buttons, every filter/add button is at least 44×44 CSS px, and the page has no horizontal scrolling.
+
+### Protecting private data
+
+This GitHub Pages prototype is client-side only. Collect no passwords, payment-card numbers, street addresses, or medical records. For the quote, collect only a first name/nickname and pickup window as personal fields. Use `textContent` for user-provided text—never `innerHTML`. Provide **Clear Saved Quote** and ensure it calls `localStorage.removeItem('weeklyMealBoxQuote')`; test that the quote is removed on a shared device after using it.
+
+### Measurement plan — plan only
+
+Measure the **time in seconds to build and save a five-meal quote**. Plan a five-person moderated check using a stopwatch and a blank tally sheet; report median completion time and whether each task completed. Do not record participant names, dietary answers, or other personal data. This measures prototype usability, not demand.
 
 ## Before implementation
 
 1. Use the user-approved sample price, sample discount, and sample day/time labels as demo fixtures; do not represent them as real business values.
 2. The two implementers are confirmed: Sebastian owns design/research/testing; Thomas owns coding and website implementation.
-3. Begin coding only after the plan and sample-data assumptions are reviewed; update contribution records with actual work and review evidence.
+3. Team reads and confirms the two AI decision revisions above before requesting further code.
+4. Update contribution records with actual work and review evidence.
