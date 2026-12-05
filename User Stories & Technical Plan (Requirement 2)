@@ -1,1 +1,40 @@
+User Story 1 (Path A — Curated Quick-Box): As a busy customer who wants fast ordering without scrolling through every dish, I want to pick my box size and dietary lane upfront so I immediately see a pre-filtered 5-meal menu.
 
+Steps:
+
+Open the weekly menu page and select "Build a Curated Box" (Path A).
+
+Choose the 5-Meal Box option and select a single dietary lane (e.g., High-Protein or Dairy- & Nut-Free).
+
+Click "Show My Menu."
+
+Expected Result: The menu updates immediately to display only dishes matching that dietary lane, and the sticky box tracker sets its target to 0 of 5 meals with a one-click "Auto-Fill 5 Recommended Meals" option or individual "Add" buttons.
+
+User Story 2 (Path B — Allergen & Macro Filtering): As an allergen-conscious or macro-focused customer, I want to filter the open weekly menu by allergens and protein minimums and inspect full ingredients in one click so I can verify meal safety before adding anything.
+
+Steps:
+
+Land on the open weekly menu (Path B — Filter-First Builder).
+
+Toggle the Dairy-Free, Nut-Free, and ≥40g Protein filter chips in the persistent top filter bar.
+
+Click "Ingredients & Allergens" on a matching meal card.
+
+Expected Result: Incompatible meals hide immediately (with an active count of matching meals shown), front-of-card macro badges remain visible, and a 1-click ingredient drawer expands to display the full ingredient list and bold allergen callouts without leaving the menu page.
+
+User Story 3 (Sticky Box Counter & Volume Discount): As a customer building a weekly box, I want a sticky counter to track my progress toward 5 meals and automatically unlock the 5-meal bundle price once I hit 5 items.
+
+Steps:
+
+Click "+ Add to Box" on meals from either Path A or Path B until 5 meals are selected.
+
+Observe the sticky bar at the top/bottom of the screen update from 1 of 5 meals up to 5 of 5 meals.
+
+Click "Review Weekly Box Quote."
+
+Expected Result: At 5 of 5 meals, the sticky counter displays a "5-Meal Bundle Unlocked (15% Off)" badge, recalculates the per-meal and total bundle price automatically, and enables the "Review Weekly Box Quote" button.
+
+### Clickable GitHub Pages & JavaScript Storage Plan
+- **Clickable GitHub Pages Site:** We will deploy a static, clickable prototype (`index.html`, `styles.css`, `app.js`, and `meals.json`) from the `main` branch of `group-business---meal-prep` using **GitHub Pages** so users can test Path A, Path B, and the sticky 5-meal counter live in a browser.
+- **What JavaScript Will Store:** When the user saves a meal box quote/request, JavaScript saves a JSON object via `JSON.stringify()` in `localStorage` under `mealPrepSavedQuote` containing the selected path (`curated` or `filter-first`), active filters, selected meal IDs/names and quantities, total macros/bundle price, and timestamp/quote ID.
+- **How We Find It After Reloading:** On page load (`DOMContentLoaded`), `app.js` reads `localStorage.getItem('mealPrepSavedQuote')`, parses it with `JSON.parse()`, restores the sticky counter/summary if present, and provides a clear/reset action (`localStorage.removeItem('mealPrepSavedQuote')`). 
