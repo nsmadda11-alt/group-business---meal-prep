@@ -56,23 +56,33 @@ Both paths complete the same five-meal task and lead to the same confirmation sc
    - Steps: Reload the same browser, revisit the saved box, then use Clear saved box.
    - Expected: The quote restores from `weeklyMealBoxQuote`; Clear Saved Quote removes that key and returns to the menu.
 
-## Team contributions and independent review
+## Step 4 — Divide work and review 50/50
 
-The feature scope is designed for two implementers; the other teammates can perform independent validation and review. Assignments below are proposed contributions, not work already completed. Each task has a different reviewer.
+The two active members confirmed are **Noah Madda (Member A)** and **Sebastian Hernandez (Member B)**. Each reviews the other person's work.
 
-| Person | GitHub username | Planned contribution | Reviewer |
+| Area | Task scope | Owner | Reviewer |
 |---|---|---|---|
-| Thomas Vivas | [@thomasvivas](https://github.com/thomasvivas) | Core implementer: own coding and website implementation for both paths and their shared confirmation. | Sebastian Hernandez |
-| Sebastian Hernandez | [@DecearingApple](https://github.com/DecearingApple) | Core implementer: own design, research synthesis, and test planning/execution; review the coded experience against the customer task. | Thomas Vivas |
-| Collin Castillo | [@cic7-collab](https://github.com/cic7-collab) | Independently test keyboard access and phone-width behavior; record observations and retests. | Noah Madda |
-| Noah Madda | [@nsmadda11-alt](https://github.com/nsmadda11-alt) | Review sample-data labels, cutoff/discount clarity, privacy/storage behavior, and whether the demo avoids implying a real order. | Collin Castillo |
+| Design | Wireframes/layout for Path A (Plan-First), Path B (Filter-First menu, sticky bar, and ingredient drawer), and mobile layout. | Noah Madda — [@nsmadda11-alt](https://github.com/nsmadda11-alt) | Sebastian Hernandez — [@DecearingApple](https://github.com/DecearingApple) |
+| Coding — Path A & Data | Meal JSON dataset, Path A curated selector, and localStorage save/reload quote logic. | Noah Madda — [@nsmadda11-alt](https://github.com/nsmadda11-alt) | Sebastian Hernandez — [@DecearingApple](https://github.com/DecearingApple) |
+| Coding — Path B & UI | Multi-select allergen/macro filter bar, one-click ingredient drawer, and sticky five-meal counter. | Sebastian Hernandez — [@DecearingApple](https://github.com/DecearingApple) | Noah Madda — [@nsmadda11-alt](https://github.com/nsmadda11-alt) |
+| Testing | Keyboard navigation, 375px phone viewport, reload persistence, and user-story verification. | Sebastian Hernandez — [@DecearingApple](https://github.com/DecearingApple) | Noah Madda — [@nsmadda11-alt](https://github.com/nsmadda11-alt) |
 
-### Real-peer task echo
+These are assigned tasks, not claims that implementation or testing is complete.
+
+### Partner task echo
 
 Noah Madda explained the task on 2026-12-05. This is a real teammate response reported by Sebastian Hernandez.
 
-- Peer’s explanation: **“The task is to deliver weekly meals to customers for either pickup or delivery.”**
+- Partner’s explanation: **“The task is to deliver weekly meals to customers for either pickup or delivery.”**
 - How it shaped the plan: The research describes both pickup and local delivery, so the exact task now explicitly includes choosing pickup or delivery before saving. The confirmation remains a demo-only saved box, not a promise that fulfillment occurs.
+
+### Outside-peer walkthrough — pending
+
+The partner task echo above does not replace this separate walkthrough. Show both paths or their wireframe/description to a classmate or friend outside the pair, then ask: **“How would you find dairy-free, high-protein meals and lock in a five-meal box?”**
+
+- Outside peer and date: **Pending**
+- Peer’s actual 2–3 sentence explanation: **Pending**
+- What confused them or what they confirmed made sense: **Pending**
 
 ## Existing GitHub feedback reviewed with AI
 
@@ -96,6 +106,7 @@ The full AI decision revisions and planned checks are in [Plan Checks, Privacy, 
 ## Before implementation
 
 1. Use the user-approved sample price, sample discount, and sample day/time labels as demo fixtures; do not represent them as real business values.
-2. The two implementers are confirmed: Sebastian owns design/research/testing; Thomas owns coding and website implementation.
+2. The two active members and reciprocal reviewers are confirmed in the Step 4 table.
 3. Step 3 plan approval is complete; the quote storage and modal focus features still need implementation and testing.
-4. Update contribution records with actual work and review evidence.
+4. Conduct and record the outside-peer walkthrough; do not treat Noah's partner task echo as that external feedback.
+5. Update contribution records with actual work and review evidence.
