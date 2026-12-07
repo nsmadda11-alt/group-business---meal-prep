@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Version B: Filter-First A-La-Carte — Weekly Meal Prep (Demo)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px 16px 110px; line-height: 1.5; color: #1f2937; }
+    .demo-banner { background: #fef3c7; border: 1px solid #f59e0b; padding: 10px 14px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 16px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    button { padding: 8px 12px; border-radius: 6px; border: 1px solid #2563eb; background: #fff; color: #2563eb; cursor: pointer; font-weight: 600; }
+    button.active, button.primary { background: #2563eb; color: #fff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .meal-card { display: flex; justify-content: space-between; align-items: center; border: 1px solid #e5e7eb; padding: 12px; border-radius: 6px; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
+    .actions { display: flex; gap: 8px; }
+    .step-box { border: 1px solid #d1d5db; border-radius: 8px; padding: 16px; margin-top: 16px; }
+    label { display: block; margin-top: 10px; font-weight: 600; }
+    input, select { width: 100%; max-width: 320px; padding: 8px; margin-top: 4px; border: 1px solid #9ca3af; border-radius: 4px; }
+    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    dialog { border: 1px solid #9ca3af; border-radius: 8px; max-width: 420px; padding: 20px; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <strong>Demo Service Notice:</strong> Simulated meal-prep box builder for coursework. No real payments, bookings, or deliveries are processed.
+  </div>
+
+  <h1>Version B — Filter-First A-La-Carte Menu</h1>
+  <p><a href="./version-a.html">Switch to Version A (Curated Plan-First)</a></p>
+
+  <h2>1. Filter Menu by Dietary &amp; Macro Tags</h2>
+  <div class="filter-bar" id="filterBar">
+    <button type="button" data-filter="All" class="active">All Meals</button>
+    <button type="button" data-filter="High-Protein">High-Protein</button>
+    <button type="button" data-filter="Dairy-Free">Dairy-Free</button>
+    <button type="button" data-filter="Nut-Free">Nut-Free</button>
+    <button type="button" data-filter="Plant-Based">Plant-Based</button>
+  </div>
+
+  <h2>2. Browse &amp; Add Meals</h2>
+  <div id="menuList"></div>
+
+  <div class="step-box" id="checkoutSection">
+    <h2>3. Fulfillment &amp; Save Demo Quote</h2>
+    <label for="firstName">First Name or Nickname</label>
+    <input id="firstName" type="text" placeholder="e.g., Alex" />
+
+    <label for="fulfillmentMode">Fulfillment Mode</label>
+    <select id="fulfillmentMode">
+      <option value="Pickup">Local Kitchen Pickup</option>
+      <option value="Delivery">Sunday Local Delivery</option>
+    </select>
+
+    <label for="pickupWindow">Time Window</label>
+    <select id="pickupWindow">
+      <option value="Sunday 10 AM – 1 PM">Sunday 10 AM – 1 PM</option>
+      <option value="Sunday 4 PM – 7 PM">Sunday 4 PM – 7 PM</option>
+    </select>
+
+    <div style="margin-top: 14px;">
+      <button type="button" id="saveBtn" class="primary" disabled>Save 5-Meal Demo Quote</button>
+    </div>
+    <div id="savedBanner" style="margin-top: 12px;"></div>
+  </div>
+
+  <div class="sticky-bar" role="region" aria-label="Bundle Tracker">
+    <div id="stickyText">0/5 meals • Add 5 meals to unlock 15% Bundle Discount</div>
+    <a href="#checkoutSection" style="color: #93c5fd; font-weight: 600;">Jump to Save ↓</a>
+  </div>
+
+  <dialog id="ingredientDialog">
+    <h3 id="modalTitle">Meal Ingredients</h3>
+    <p id="modalBody"></p>
+    <button type="button" id="closeModalBtn" class="primary">Close</button>
+  </dialog>
+
+  <script src="./app-data.js"></script>
+  <script>
+    let activeFilter = "All";
+    let selectedIds = [];
+
+    const menuListEl = document.getElementById("menuList");
+    const stickyTextEl = document.getElementById("stickyText");
+    const saveBtn = document.getElementById("saveBtn");
+    const savedBanner = document.getElementById("savedBanner");
+    const dialog = document.getElementById("ingredientDialog");
+
+    function renderMenu() {
+      const visible = activeFilter === "All"
+        ? MEALS
+        : MEALS.filter(m => m.tags.includes(activeFilter));
+
+      menuListEl.innerHTML = visible.map(m => {
+        const picked = selectedIds.includes(m.id);
+        return `
+          <div class="meal-card">
+            <div>
+              <strong>${m.name}</strong><br />
+              <small>${m.calories} kcal • ${m.protein}g P / ${m.carbs}g C / ${m.fat}g F • Tags: ${m.tags.join(", ")}</small>
+            </div>
+            <div class="actions">
+              <button type="button" onclick="openIngredients('${m.id}')">Ingredients</button>
+              <button type="button" onclick="toggleMeal('${m.id}')" class="${picked ? 'active' : ''}">
+                ${picked ? "Added ✓" : "+ Add"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      updateTracker();
+    }
+
+    function openIngredients(id) {
+      const meal = MEALS.find(m => m.id === id);
+      if (!meal) return;
+      document.getElementById("modalTitle").textContent = meal.name + " — Ingredients";
+      document.getElementById("modalBody").textContent = meal.ingredients;
+      dialog.showModal();
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => dialog.close());
+
+    function toggleMeal(id) {
+      if (selectedIds.includes(id)) {
+        selectedIds = selectedIds.filter(x => x !== id);
+      } else if (selectedIds.length < 5) {
+        selectedIds.push(id);
+      }
+      renderMenu();
+    }
+
+    function updateTracker() {
+      const count = selectedIds.length;
+      const rawPrice = count * MEAL_PRICE;
+      const finalPrice = count === 5 ? rawPrice * (1 - BUNDLE_DISCOUNT) : rawPrice;
+      saveBtn.disabled = count !== 5;
+      stickyTextEl.textContent = count === 5
+        ? `5/5 meals • $${finalPrice.toFixed(2)} (15% Bundle Discount Applied!)`
+        : `${count}/5 meals • $${finalPrice.toFixed(2)} (15% Bundle Discount Unlocks at 5 Meals)`;
+    }
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      if (!e.target.dataset.filter) return;
+      activeFilter = e.target.dataset.filter;
+      document.querySelectorAll("#filterBar button").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      renderMenu();
+    });
+
+    saveBtn.addEventListener("click", () => {
+      const saved = saveDemoQuote("B", {
+        selectedMealIds: selectedIds,
+        fulfillmentMode: document.getElementById("fulfillmentMode").value,
+        firstName: document.getElementById("firstName").value,
+        pickupWindow: document.getElementById("pickupWindow").value
+      });
+      showSaved(saved);
+    });
+
+    function showSaved(saved) {
+      if (!saved) return;
+      selectedIds = saved.selectedMealIds;
+      document.getElementById("firstName").value = saved.firstName;
+      document.getElementById("fulfillmentMode").value = saved.fulfillmentMode;
+      document.getElementById("pickupWindow").value = saved.pickupWindow;
+      savedBanner.innerHTML = `
+        <div style="background:#f3f4f6; border:1px solid #16a34a; padding:12px; border-radius:8px;">
+          <strong>Saved Demo Confirmation (${saved.demoReference}):</strong><br />
+          Name: ${saved.firstName || "Guest"} | Mode: ${saved.fulfillmentMode} (${saved.pickupWindow})<br />
+          Meals: ${saved.selectedMealIds.map(id => MEALS.find(m => m.id === id)?.name).join(", ")}
+        </div>
+      `;
+      renderMenu();
+    }
+
+    const existing = loadDemoQuote("B");
+    if (existing) showSaved(existing);
+    else renderMenu();
+  </script>
+</body>
+</html>
