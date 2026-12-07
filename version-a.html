@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Version A: Curated Plan-First — Weekly Meal Prep (Demo)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; line-height: 1.5; color: #1f2937; }
+    .demo-banner { background: #fef3c7; border: 1px solid #f59e0b; padding: 10px 14px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 16px; }
+    .step-box { border: 1px solid #d1d5db; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .lane-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    button { padding: 10px 14px; border-radius: 6px; border: 1px solid #2563eb; background: #fff; color: #2563eb; cursor: pointer; font-weight: 600; }
+    button.active, button.primary { background: #2563eb; color: #fff; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .meal-card { display: flex; justify-content: space-between; align-items: center; border: 1px solid #e5e7eb; padding: 12px; border-radius: 6px; margin-top: 8px; gap: 12px; }
+    .summary { background: #f3f4f6; padding: 14px; border-radius: 8px; }
+    label { display: block; margin-top: 10px; font-weight: 600; }
+    input, select { width: 100%; max-width: 320px; padding: 8px; margin-top: 4px; border: 1px solid #9ca3af; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="demo-banner">
+    <strong>Demo Service Notice:</strong> Simulated meal-prep box builder for coursework. No real payments, bookings, or deliveries are processed.
+  </div>
+
+  <h1>Version A — Curated 5-Meal Box Builder</h1>
+  <p><a href="./version-b.html">Switch to Version B (Filter-First A-La-Carte)</a></p>
+
+  <div class="step-box">
+    <h2>1. Choose Your Dietary Lane (5-Meal Box)</h2>
+    <div class="lane-btns" id="laneButtons">
+      <button type="button" data-lane="High-Protein" class="active">High-Protein Lane</button>
+      <button type="button" data-lane="Dairy-Free">Dairy-Free Lane</button>
+      <button type="button" data-lane="Nut-Free">Nut-Free Lane</button>
+    </div>
+  </div>
+
+  <div class="step-box">
+    <h2>2. Select 5 Qualifying Meals (<span id="count">0</span>/5 selected)</h2>
+    <div id="mealList"></div>
+  </div>
+
+  <div class="step-box">
+    <h2>3. Fulfillment &amp; Save Demo Quote</h2>
+    <div class="summary" id="quoteSummary">Select 5 meals to unlock the 15% 5-meal bundle discount.</div>
+
+    <label for="firstName">First Name or Nickname</label>
+    <input id="firstName" type="text" placeholder="e.g., Alex" />
+
+    <label for="fulfillmentMode">Fulfillment Mode</label>
+    <select id="fulfillmentMode">
+      <option value="Pickup">Local Kitchen Pickup</option>
+      <option value="Delivery">Sunday Local Delivery</option>
+    </select>
+
+    <label for="pickupWindow">Time Window</label>
+    <select id="pickupWindow">
+      <option value="Sunday 10 AM – 1 PM">Sunday 10 AM – 1 PM</option>
+      <option value="Sunday 4 PM – 7 PM">Sunday 4 PM – 7 PM</option>
+    </select>
+
+    <div style="margin-top: 14px;">
+      <button type="button" id="saveBtn" class="primary" disabled>Save 5-Meal Demo Quote</button>
+    </div>
+    <div id="savedBanner" style="margin-top: 12px;"></div>
+  </div>
+
+  <script src="./app-data.js"></script>
+  <script>
+    let currentLane = "High-Protein";
+    let selectedIds = [];
+
+    const mealListEl = document.getElementById("mealList");
+    const countEl = document.getElementById("count");
+    const summaryEl = document.getElementById("quoteSummary");
+    const saveBtn = document.getElementById("saveBtn");
+    const savedBanner = document.getElementById("savedBanner");
+
+    function renderMeals() {
+      const qualifying = MEALS.filter(m => m.tags.includes(currentLane));
+      mealListEl.innerHTML = qualifying.map(m => {
+        const picked = selectedIds.includes(m.id);
+        return `
+          <div class="meal-card">
+            <div>
+              <strong>${m.name}</strong><br />
+              <small>${m.calories} kcal • ${m.protein}g P / ${m.carbs}g C / ${m.fat}g F</small><br />
+              <small><em>Ingredients: ${m.ingredients}</em></small>
+            </div>
+            <button type="button" onclick="toggleMeal('${m.id}')" class="${picked ? 'active' : ''}">
+              ${picked ? "Added ✓" : "+ Add"}
+            </button>
+          </div>
+        `;
+      }).join("");
+      updateSummary();
+    }
+
+    function toggleMeal(id) {
+      if (selectedIds.includes(id)) {
+        selectedIds = selectedIds.filter(x => x !== id);
+      } else if (selectedIds.length < 5) {
+        selectedIds.push(id);
+      }
+      renderMeals();
+    }
+
+    function updateSummary() {
+      countEl.textContent = selectedIds.length;
+      const chosen = selectedIds.map(id => MEALS.find(m => m.id === id)).filter(Boolean);
+      const totals = chosen.reduce((acc, m) => ({
+        cal: acc.cal + m.calories,
+        pro: acc.pro + m.protein,
+        carb: acc.carb + m.carbs,
+        fat: acc.fat + m.fat
+      }), { cal: 0, pro: 0, carb: 0, fat: 0 });
+
+      const rawPrice = chosen.length * MEAL_PRICE;
+      const finalPrice = chosen.length === 5 ? rawPrice * (1 - BUNDLE_DISCOUNT) : rawPrice;
+      saveBtn.disabled = chosen.length !== 5;
+
+      summaryEl.innerHTML = `
+        <strong>Box Totals (${chosen.length}/5 meals):</strong> ${totals.cal} kcal | ${totals.pro}g Protein | ${totals.carb}g Carbs | ${totals.fat}g Fat<br />
+        <strong>Demo Estimate:</strong> $${finalPrice.toFixed(2)} ${chosen.length === 5 ? "(15% 5-Meal Bundle Applied)" : "(Add " + (5 - chosen.length) + " more for 15% off)"}
+      `;
+    }
+
+    document.getElementById("laneButtons").addEventListener("click", (e) => {
+      if (!e.target.dataset.lane) return;
+      currentLane = e.target.dataset.lane;
+      document.querySelectorAll("#laneButtons button").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      renderMeals();
+    });
+
+    saveBtn.addEventListener("click", () => {
+      const saved = saveDemoQuote("A", {
+        selectedMealIds: selectedIds,
+        fulfillmentMode: document.getElementById("fulfillmentMode").value,
+        firstName: document.getElementById("firstName").value,
+        pickupWindow: document.getElementById("pickupWindow").value
+      });
+      showSaved(saved);
+    });
+
+    function showSaved(saved) {
+      if (!saved) return;
+      selectedIds = saved.selectedMealIds;
+      document.getElementById("firstName").value = saved.firstName;
+      document.getElementById("fulfillmentMode").value = saved.fulfillmentMode;
+      document.getElementById("pickupWindow").value = saved.pickupWindow;
+      savedBanner.innerHTML = `
+        <div class="summary" style="border: 1px solid #16a34a;">
+          <strong>Saved Demo Confirmation (${saved.demoReference}):</strong><br />
+          Name: ${saved.firstName || "Guest"} | Mode: ${saved.fulfillmentMode} (${saved.pickupWindow})<br />
+          Meals: ${saved.selectedMealIds.map(id => MEALS.find(m => m.id === id)?.name).join(", ")}
+        </div>
+      `;
+      renderMeals();
+    }
+
+    const existing = loadDemoQuote("A");
+    if (existing) showSaved(existing);
+    else renderMeals();
+  </script>
+</body>
+</html>
