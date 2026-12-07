@@ -5,64 +5,82 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Version A: Curated Plan-First — Weekly Meal Prep (Demo)</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px; line-height: 1.5; color: #1f2937; }
-    .demo-banner { background: #fef3c7; border: 1px solid #f59e0b; padding: 10px 14px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 16px; }
-    .step-box { border: 1px solid #d1d5db; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 24px 16px;
+      line-height: 1.5;
+      color: #1f2937;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 50%, #f8fafc 100%);
+      min-height: 100vh;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    .demo-banner { background: #fef3c7; border: 1px solid #f59e0b; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .step-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
     .lane-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-    button { padding: 10px 14px; border-radius: 6px; border: 1px solid #2563eb; background: #fff; color: #2563eb; cursor: pointer; font-weight: 600; }
+    button { padding: 10px 14px; border-radius: 8px; border: 1px solid #2563eb; background: #fff; color: #2563eb; cursor: pointer; font-weight: 600; transition: all 0.15s ease; }
     button.active, button.primary { background: #2563eb; color: #fff; }
+    button:hover:not(:disabled) { opacity: 0.9; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .meal-card { display: flex; justify-content: space-between; align-items: center; border: 1px solid #e5e7eb; padding: 12px; border-radius: 6px; margin-top: 8px; gap: 12px; }
-    .summary { background: #f3f4f6; padding: 14px; border-radius: 8px; }
+    .meal-card { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 10px; margin-top: 10px; gap: 14px; }
+    .meal-info { display: flex; align-items: center; gap: 14px; }
+    .meal-thumb { width: 84px; height: 84px; border-radius: 8px; object-fit: cover; background: #dbeafe; flex-shrink: 0; }
+    .summary { background: #eff6ff; border: 1px solid #bfdbfe; padding: 14px; border-radius: 8px; }
     label { display: block; margin-top: 10px; font-weight: 600; }
-    input, select { width: 100%; max-width: 320px; padding: 8px; margin-top: 4px; border: 1px solid #9ca3af; border-radius: 4px; }
+    input, select { width: 100%; max-width: 320px; padding: 8px; margin-top: 4px; border: 1px solid #9ca3af; border-radius: 6px; background: #fff; }
+    @media (max-width: 520px) {
+      .meal-card { flex-direction: column; align-items: flex-start; }
+      .meal-card button { width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <div class="demo-banner">
-    <strong>Demo Service Notice:</strong> Simulated meal-prep box builder for coursework. No real payments, bookings, or deliveries are processed.
-  </div>
-
-  <h1>Version A — Curated 5-Meal Box Builder</h1>
-  <p><a href="./version-b.html">Switch to Version B (Filter-First A-La-Carte)</a></p>
-
-  <div class="step-box">
-    <h2>1. Choose Your Dietary Lane (5-Meal Box)</h2>
-    <div class="lane-btns" id="laneButtons">
-      <button type="button" data-lane="High-Protein" class="active">High-Protein Lane</button>
-      <button type="button" data-lane="Dairy-Free">Dairy-Free Lane</button>
-      <button type="button" data-lane="Nut-Free">Nut-Free Lane</button>
+  <div class="container">
+    <div class="demo-banner">
+      <strong>Demo Service Notice:</strong> Simulated meal-prep box builder for coursework. No real payments, bookings, or deliveries are processed.
     </div>
-  </div>
 
-  <div class="step-box">
-    <h2>2. Select 5 Qualifying Meals (<span id="count">0</span>/5 selected)</h2>
-    <div id="mealList"></div>
-  </div>
+    <h1>Version A — Curated 5-Meal Box Builder</h1>
+    <p><a href="./version-b.html">Switch to Version B (Filter-First A-La-Carte)</a></p>
 
-  <div class="step-box">
-    <h2>3. Fulfillment &amp; Save Demo Quote</h2>
-    <div class="summary" id="quoteSummary">Select 5 meals to unlock the 15% 5-meal bundle discount.</div>
-
-    <label for="firstName">First Name or Nickname</label>
-    <input id="firstName" type="text" placeholder="e.g., Alex" />
-
-    <label for="fulfillmentMode">Fulfillment Mode</label>
-    <select id="fulfillmentMode">
-      <option value="Pickup">Local Kitchen Pickup</option>
-      <option value="Delivery">Sunday Local Delivery</option>
-    </select>
-
-    <label for="pickupWindow">Time Window</label>
-    <select id="pickupWindow">
-      <option value="Sunday 10 AM – 1 PM">Sunday 10 AM – 1 PM</option>
-      <option value="Sunday 4 PM – 7 PM">Sunday 4 PM – 7 PM</option>
-    </select>
-
-    <div style="margin-top: 14px;">
-      <button type="button" id="saveBtn" class="primary" disabled>Save 5-Meal Demo Quote</button>
+    <div class="step-box">
+      <h2>1. Choose Your Dietary Lane (5-Meal Box)</h2>
+      <div class="lane-btns" id="laneButtons">
+        <button type="button" data-lane="High-Protein" class="active">High-Protein Lane</button>
+        <button type="button" data-lane="Dairy-Free">Dairy-Free Lane</button>
+        <button type="button" data-lane="Nut-Free">Nut-Free Lane</button>
+      </div>
     </div>
-    <div id="savedBanner" style="margin-top: 12px;"></div>
+
+    <div class="step-box">
+      <h2>2. Select 5 Qualifying Meals (<span id="count">0</span>/5 selected)</h2>
+      <div id="mealList"></div>
+    </div>
+
+    <div class="step-box">
+      <h2>3. Fulfillment &amp; Save Demo Quote</h2>
+      <div class="summary" id="quoteSummary">Select 5 meals to unlock the 15% 5-meal bundle discount.</div>
+
+      <label for="firstName">First Name or Nickname</label>
+      <input id="firstName" type="text" placeholder="e.g., Alex" />
+
+      <label for="fulfillmentMode">Fulfillment Mode</label>
+      <select id="fulfillmentMode">
+        <option value="Pickup">Local Kitchen Pickup</option>
+        <option value="Delivery">Sunday Local Delivery</option>
+      </select>
+
+      <label for="pickupWindow">Time Window</label>
+      <select id="pickupWindow">
+        <option value="Sunday 10 AM – 1 PM">Sunday 10 AM – 1 PM</option>
+        <option value="Sunday 4 PM – 7 PM">Sunday 4 PM – 7 PM</option>
+      </select>
+
+      <div style="margin-top: 14px;">
+        <button type="button" id="saveBtn" class="primary" disabled>Save 5-Meal Demo Quote</button>
+      </div>
+      <div id="savedBanner" style="margin-top: 12px;"></div>
+    </div>
   </div>
 
   <script src="./app-data.js"></script>
@@ -82,10 +100,13 @@
         const picked = selectedIds.includes(m.id);
         return `
           <div class="meal-card">
-            <div>
-              <strong>${m.name}</strong><br />
-              <small>${m.calories} kcal • ${m.protein}g P / ${m.carbs}g C / ${m.fat}g F</small><br />
-              <small><em>Ingredients: ${m.ingredients}</em></small>
+            <div class="meal-info">
+              <img class="meal-thumb" src="${m.image}" alt="${m.name}" />
+              <div>
+                <strong>${m.name}</strong><br />
+                <small>${m.calories} kcal • ${m.protein}g P / ${m.carbs}g C / ${m.fat}g F</small><br />
+                <small><em>Ingredients: ${m.ingredients}</em></small>
+              </div>
             </div>
             <button type="button" onclick="toggleMeal('${m.id}')" class="${picked ? 'active' : ''}">
               ${picked ? "Added ✓" : "+ Add"}
@@ -150,7 +171,7 @@
       document.getElementById("fulfillmentMode").value = saved.fulfillmentMode;
       document.getElementById("pickupWindow").value = saved.pickupWindow;
       savedBanner.innerHTML = `
-        <div class="summary" style="border: 1px solid #16a34a;">
+        <div class="summary" style="border: 1px solid #16a34a; background: #f0fdf4;">
           <strong>Saved Demo Confirmation (${saved.demoReference}):</strong><br />
           Name: ${saved.firstName || "Guest"} | Mode: ${saved.fulfillmentMode} (${saved.pickupWindow})<br />
           Meals: ${saved.selectedMealIds.map(id => MEALS.find(m => m.id === id)?.name).join(", ")}
