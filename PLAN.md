@@ -22,14 +22,49 @@
 
 ---
 
-## Peer Feedback That Shaped Our Plan
-- **Peer Walkthrough:** Tested our two paths with **[Peer First Name]** (outside our group), who explained the customer goal back to us: *"A customer with food allergies or protein targets wants to build a 5-meal weekly box before the cutoff—either by picking a pre-filtered dietary lane right away or filtering out dairy/nuts, checking ingredients in one click, and hitting 5 meals to unlock the discount."*
-- **How We Used It:** Added a clear `"15% Bundle Discount Unlocks at 5 Meals"` indicator inside the sticky counter starting at `0 of 5 meals` so the bundle incentive is obvious immediately.
-- **GitHub Feedback / Issues:** Reviewed feedback in Issues `#1` and `#2` and updated our plan files accordingly before closing.
-```[cite: 6, 7, 8, 9, 10, 11, 12, 13]
+## Feedback, decisions, and validation status
 
-### Final Steps to Submit
-1. Replace `[Peer First Name]` with the real peer's name before committing[cite: 6].
-2. Click **Commit changes...**[cite: 6].
-3. Click each blue link on the rendered `PLAN.md` page once to verify none of them give a `404`[cite: 6].
-4. Copy `[https://github.com/nsmadda11-alt/group-business---meal-prep/blob/main/PLAN.md](https://github.com/nsmadda11-alt/group-business---meal-prep/blob/main/PLAN.md)` from your browser address bar and submit that single link in Canvas[cite: 3, 6].
+### Partner task clarification
+
+On December 5, 2026, Noah Madda explained: “The task is to deliver weekly
+meals to customers for either pickup or delivery.” This partner task echo
+clarified that the task must include a fulfillment choice. It is not the
+separate outside-peer walkthrough.
+
+Both paths therefore include pickup or delivery before saving. The saved
+confirmation remains a browser-only demo, not a real order or fulfillment
+promise.
+
+### Outside-peer walkthrough — pending
+
+No outside-peer explanation or test result is recorded yet. Show both paths to
+a classmate or friend outside the pair and ask: “How would you find dairy-free,
+high-protein meals and lock in a five-meal box?” Record their actual response,
+what confused them or made sense, and any change made. Do not substitute the
+partner task echo for this walkthrough.
+
+### GitHub issues — not independent peer review
+
+- [Issue #1 — Adjacents](https://github.com/nsmadda11-alt/group-business---meal-prep/issues/1)
+  asks whether the adjacent references are suitable. It has no comments and
+  remains open.
+- [Issue #2 — Is it worth it?](https://github.com/nsmadda11-alt/group-business---meal-prep/issues/2)
+  asks about profitability. Its only comment is from `@DecearingApple`, a team
+  member, not an independent reviewer. It remains open.
+- No reviewer retry or close-out is documented for either issue.
+
+### Team prototype checks — not a participant study
+
+Local Version B checks at a 375px viewport recorded that dairy-free filtering
+reduced six meals to five, dairy-free plus nut-free reduced the menu to four,
+and five distinct selections enabled review and the sample discount. Ingredient
+and review dialogs handled Escape and returned focus; a saved quote restored
+after reload and cleared on request; and a nickname containing markup rendered
+as text. These checks do not replace the outside-peer walkthrough or a
+same-task A/B comparison.
+
+### Decision and evidence boundary
+
+The current team preference recorded in [Group Improve](IMPROVE.md) is Version
+A for clarity and concision. This is a team judgment, not a measured result.
+Menu nutrition, prices, discounts, and cutoff values remain sample data.
