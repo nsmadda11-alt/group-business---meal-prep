@@ -2,7 +2,7 @@
 
 ## Team Members & Contributions
 
-- **Noah Madda** (`@nsmadda11-alt`): Built Version A and reviewed Version B.
+- **Noel Madda** (`@nsmadda11-alt`): Built Version A and reviewed Version B.
 - **Sebastian Hernandez** (`@DecearingApple`): Built Version B and reviewed Version A.
 
 ## Project & Prototype Links
@@ -21,7 +21,7 @@ The outside-peer walkthrough and same-task A/B comparison remain pending.
 
 ### Feedback that is documented
 
-On December 5, 2026, teammate Noah Madda clarified the task: “The task is to
+On December 5, 2026, teammate Noel Madda clarified the task: “The task is to
 deliver weekly meals to customers for either pickup or delivery.” This is
 partner feedback, not the separate outside-peer walkthrough.
 
