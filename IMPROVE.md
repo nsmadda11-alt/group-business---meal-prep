@@ -13,8 +13,9 @@
 - **Version B — filter-first:** https://nsmadda11-alt.github.io/group-business---meal-prep/version-b.html
 - **Project plan:** [PLAN.md](PLAN.md)
 
-The current recorded team preference is Version A for clarity and concision.
-This is a team judgment, not a result from a controlled user comparison.
+**Chosen final version: Version A — Curated Plan-First (Meal and Go).**
+We used [Version A](https://nsmadda11-alt.github.io/group-business---meal-prep/version-a.html) for our final project demonstration because its guided flow is clearer and more concise. Version B remains available for comparison.
+This is a team design judgment, not a result from a controlled user comparison.
 The outside-peer walkthrough and same-task A/B comparison remain pending.
 
 ## Peer Feedback, Meaningful Change & Retest
