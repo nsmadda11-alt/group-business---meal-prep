@@ -49,7 +49,8 @@
       <div style="margin-top: 14px;">
         <button type="button" id="saveBtn" class="primary" disabled>Save 5-Meal Demo Quote</button>
       </div>
-      <div id="savedBanner" style="margin-top: 12px;"></div>
+      <div id="savedBanner" role="status" aria-live="polite" style="margin-top: 12px;"></div>
+      <button type="button" id="resetBtn" hidden style="margin-top: 12px;">Start New Demo Quote</button>
     </div>
   </main>
 
@@ -63,6 +64,7 @@
     const summaryEl = document.getElementById("quoteSummary");
     const saveBtn = document.getElementById("saveBtn");
     const savedBanner = document.getElementById("savedBanner");
+    const resetBtn = document.getElementById("resetBtn");
 
     function renderMeals() {
       const qualifying = MEALS.filter(m => m.tags.includes(currentLane));
@@ -140,15 +142,40 @@
       document.getElementById("firstName").value = saved.firstName;
       document.getElementById("fulfillmentMode").value = saved.fulfillmentMode;
       document.getElementById("pickupWindow").value = saved.pickupWindow;
+      const meals = selectedIds.map(id => MEALS.find(m => m.id === id)).filter(Boolean);
+      const subtotal = meals.length * MEAL_PRICE;
+      const discount = meals.length === 5 ? subtotal * BUNDLE_DISCOUNT : 0;
+      const totals = meals.reduce((t, m) => ({ calories: t.calories + m.calories, protein: t.protein + m.protein, carbs: t.carbs + m.carbs, fat: t.fat + m.fat }), { calories: 0, protein: 0, carbs: 0, fat: 0 });
       savedBanner.innerHTML = `
         <div class="summary">
           <strong>Saved Demo Confirmation (${saved.demoReference}):</strong><br />
           Name: ${escapeHTML(saved.firstName || "Guest")} | Mode: ${saved.fulfillmentMode} (${saved.pickupWindow})<br />
-          Meals: ${saved.selectedMealIds.map(id => MEALS.find(m => m.id === id)?.name).join(", ")}
+          <strong>Meals:</strong>
+          <ol>${meals.map(m => `<li>${m.name}</li>`).join("")}</ol>
+          <strong>Box Totals:</strong> ${totals.calories} kcal | ${totals.protein}g Protein | ${totals.carbs}g Carbs | ${totals.fat}g Fat<br />
+          <strong>Sample Subtotal:</strong> $${subtotal.toFixed(2)}<br />
+          <strong>15% Bundle Discount:</strong> −$${discount.toFixed(2)}<br />
+          <strong>Demo Estimate:</strong> $${(subtotal - discount).toFixed(2)}<br />
+          <p style="margin-bottom:0">Your demo quote has been saved in this browser. No payment or real order has occurred.</p>
         </div>
       `;
+      resetBtn.hidden = false;
       renderMeals();
     }
+
+    resetBtn.addEventListener("click", () => {
+      localStorage.removeItem("mealPrepDemoQuote_A");
+      selectedIds = [];
+      document.getElementById("firstName").value = "";
+      document.getElementById("fulfillmentMode").selectedIndex = 0;
+      document.getElementById("pickupWindow").selectedIndex = 0;
+      currentLane = "High-Protein";
+      document.querySelectorAll("#laneButtons button").forEach(b => b.classList.toggle("active", b.dataset.lane === currentLane));
+      savedBanner.innerHTML = "";
+      resetBtn.hidden = true;
+      renderMeals();
+      document.querySelector("#laneButtons button").focus();
+    });
 
     const existing = loadDemoQuote("A");
     if (existing) showSaved(existing);
