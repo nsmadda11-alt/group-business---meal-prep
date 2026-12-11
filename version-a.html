@@ -3,45 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Version A: Curated Plan-First — Weekly Meal Prep (Demo)</title>
-  <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      margin: 0;
-      padding: 24px 16px;
-      line-height: 1.5;
-      color: #1f2937;
-      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 50%, #f8fafc 100%);
-      min-height: 100vh;
-    }
-    .container { max-width: 780px; margin: 0 auto; }
-    .demo-banner { background: #fef3c7; border: 1px solid #f59e0b; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .step-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06); }
-    .lane-btns { display: flex; flex-wrap: wrap; gap: 8px; }
-    button { padding: 10px 14px; border-radius: 8px; border: 1px solid #2563eb; background: #fff; color: #2563eb; cursor: pointer; font-weight: 600; transition: all 0.15s ease; }
-    button.active, button.primary { background: #2563eb; color: #fff; }
-    button:hover:not(:disabled) { opacity: 0.9; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .meal-card { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px; border-radius: 10px; margin-top: 10px; gap: 14px; }
-    .meal-info { display: flex; align-items: center; gap: 14px; }
-    .meal-thumb { width: 84px; height: 84px; border-radius: 8px; object-fit: cover; background: #dbeafe; flex-shrink: 0; }
-    .summary { background: #eff6ff; border: 1px solid #bfdbfe; padding: 14px; border-radius: 8px; }
-    label { display: block; margin-top: 10px; font-weight: 600; }
-    input, select { width: 100%; max-width: 320px; padding: 8px; margin-top: 4px; border: 1px solid #9ca3af; border-radius: 6px; background: #fff; }
-    @media (max-width: 520px) {
-      .meal-card { flex-direction: column; align-items: flex-start; }
-      .meal-card button { width: 100%; }
-    }
-  </style>
+  <title>Meal and Go | Curated 5-Meal Box</title>
+  <link rel="stylesheet" href="./meal-and-go.css" />
 </head>
 <body>
-  <div class="container">
+  <header class="hero"><h1>Meal and Go</h1><div class="brand-rule" aria-hidden="true"></div><p class="hero-link"><a href="./version-b.html">Switch to Version B (Filter-First A-La-Carte)</a></p></header>
+  <main class="container">
     <div class="demo-banner">
       <strong>Demo Service Notice:</strong> Simulated meal-prep box builder for coursework. No real payments, bookings, or deliveries are processed.
     </div>
-
-    <h1>Version A — Curated 5-Meal Box Builder</h1>
-    <p><a href="./version-b.html">Switch to Version B (Filter-First A-La-Carte)</a></p>
 
     <div class="step-box">
       <h2>1. Choose Your Dietary Lane (5-Meal Box)</h2>
@@ -81,7 +51,7 @@
       </div>
       <div id="savedBanner" style="margin-top: 12px;"></div>
     </div>
-  </div>
+  </main>
 
   <script src="./app-data.js"></script>
   <script>
@@ -101,8 +71,8 @@
         return `
           <div class="meal-card">
             <div class="meal-info">
-              <img class="meal-thumb" src="${m.image}" alt="${m.name}" />
-              <div>
+              <div class="meal-thumb ${m.id}" role="img" aria-label="${m.name}"></div>
+              <div class="meal-details">
                 <strong>${m.name}</strong><br />
                 <small>${m.calories} kcal • ${m.protein}g P / ${m.carbs}g C / ${m.fat}g F</small><br />
                 <small><em>Ingredients: ${m.ingredients}</em></small>
@@ -171,9 +141,9 @@
       document.getElementById("fulfillmentMode").value = saved.fulfillmentMode;
       document.getElementById("pickupWindow").value = saved.pickupWindow;
       savedBanner.innerHTML = `
-        <div class="summary" style="border: 1px solid #16a34a; background: #f0fdf4;">
+        <div class="summary">
           <strong>Saved Demo Confirmation (${saved.demoReference}):</strong><br />
-          Name: ${saved.firstName || "Guest"} | Mode: ${saved.fulfillmentMode} (${saved.pickupWindow})<br />
+          Name: ${escapeHTML(saved.firstName || "Guest")} | Mode: ${saved.fulfillmentMode} (${saved.pickupWindow})<br />
           Meals: ${saved.selectedMealIds.map(id => MEALS.find(m => m.id === id)?.name).join(", ")}
         </div>
       `;

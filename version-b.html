@@ -3,30 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Version B: Filter-First A-La-Carte — Weekly Meal Prep (Demo)</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 16px 16px 110px; line-height: 1.5; color: #1f2937; }
-    .demo-banner { background: #fef3c7; border: 1px solid #f59e0b; padding: 10px 14px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 16px; }
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    button { padding: 8px 12px; border-radius: 6px; border: 1px solid #2563eb; background: #fff; color: #2563eb; cursor: pointer; font-weight: 600; }
-    button.active, button.primary { background: #2563eb; color: #fff; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .meal-card { display: flex; justify-content: space-between; align-items: center; border: 1px solid #e5e7eb; padding: 12px; border-radius: 6px; margin-bottom: 10px; gap: 10px; flex-wrap: wrap; }
-    .actions { display: flex; gap: 8px; }
-    .step-box { border: 1px solid #d1d5db; border-radius: 8px; padding: 16px; margin-top: 16px; }
-    label { display: block; margin-top: 10px; font-weight: 600; }
-    input, select { width: 100%; max-width: 320px; padding: 8px; margin-top: 4px; border: 1px solid #9ca3af; border-radius: 4px; }
-    .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #111827; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-    dialog { border: 1px solid #9ca3af; border-radius: 8px; max-width: 420px; padding: 20px; }
-  </style>
+  <title>Meal and Go | Filter-First A-La-Carte</title>
+  <link rel="stylesheet" href="./meal-and-go.css" />
 </head>
-<body>
+<body class="version-b">
+  <header class="hero"><h1>Meal and Go</h1><div class="brand-rule" aria-hidden="true"></div><p class="hero-link"><a href="./version-a.html">Switch to Version A (Curated Plan-First)</a></p></header>
+  <main class="container">
   <div class="demo-banner">
     <strong>Demo Service Notice:</strong> Simulated meal-prep box builder for coursework. No real payments, bookings, or deliveries are processed.
   </div>
 
-  <h1>Version B — Filter-First A-La-Carte Menu</h1>
-  <p><a href="./version-a.html">Switch to Version A (Curated Plan-First)</a></p>
+  <h2>Version B — Filter-First A-La-Carte Menu</h2>
 
   <h2>1. Filter Menu by Dietary &amp; Macro Tags</h2>
   <div class="filter-bar" id="filterBar">
@@ -63,9 +50,10 @@
     <div id="savedBanner" style="margin-top: 12px;"></div>
   </div>
 
+  </main>
   <div class="sticky-bar" role="region" aria-label="Bundle Tracker">
     <div id="stickyText">0/5 meals • Add 5 meals to unlock 15% Bundle Discount</div>
-    <a href="#checkoutSection" style="color: #93c5fd; font-weight: 600;">Jump to Save ↓</a>
+    <a href="#checkoutSection">Jump to Save ↓</a>
   </div>
 
   <dialog id="ingredientDialog">
@@ -94,7 +82,8 @@
         const picked = selectedIds.includes(m.id);
         return `
           <div class="meal-card">
-            <div>
+            <div class="meal-thumb ${m.id}" role="img" aria-label="${m.name}"></div>
+            <div class="meal-details">
               <strong>${m.name}</strong><br />
               <small>${m.calories} kcal • ${m.protein}g P / ${m.carbs}g C / ${m.fat}g F • Tags: ${m.tags.join(", ")}</small>
             </div>
@@ -164,9 +153,9 @@
       document.getElementById("fulfillmentMode").value = saved.fulfillmentMode;
       document.getElementById("pickupWindow").value = saved.pickupWindow;
       savedBanner.innerHTML = `
-        <div style="background:#f3f4f6; border:1px solid #16a34a; padding:12px; border-radius:8px;">
+        <div class="summary">
           <strong>Saved Demo Confirmation (${saved.demoReference}):</strong><br />
-          Name: ${saved.firstName || "Guest"} | Mode: ${saved.fulfillmentMode} (${saved.pickupWindow})<br />
+          Name: ${escapeHTML(saved.firstName || "Guest")} | Mode: ${saved.fulfillmentMode} (${saved.pickupWindow})<br />
           Meals: ${saved.selectedMealIds.map(id => MEALS.find(m => m.id === id)?.name).join(", ")}
         </div>
       `;
